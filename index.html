@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>precision.io</title>
+<meta name="description" content="Take a tour of a tiny 3D island. Ten quick challenges, every one scored out of 10. How precise are you?">
+<link rel="canonical" href="https://bhav531.github.io/precision-io/">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="precision.io: how precise are you?">
+<meta property="og:description" content="Cut, pour, shoot, park and land your way around a tiny 3D island. Ten quick challenges, scored out of 10.">
+<meta property="og:url" content="https://bhav531.github.io/precision-io/">
+<meta property="og:image" content="https://bhav531.github.io/precision-io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4FA9EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-screen="loading">
+<canvas id="view" aria-label="The game world"></canvas>
+<svg id="cutline" aria-hidden="true"><line id="cut" pathLength="1"/></svg>
+<div id="pops" aria-hidden="true"></div>
+
+<section id="loading">
+  <p class="logo"><span class="tape">precision.io</span></p>
+  <p id="loadtext" role="status">Building the island</p>
+</section>
+
+<section id="home" hidden>
+  <div class="title">
+    <h1 class="logo"><span class="tape">precision.io</span></h1>
+    <p>Ten stops around one island. Cut, pour, aim and land as exactly as you can.</p>
+  </div>
+  <div class="menu">
+    <p id="dare" class="dare" hidden></p>
+    <button id="go" class="btn main">Start today’s tour</button>
+    <div class="pair">
+      <button id="party" class="btn">Pass and play</button>
+      <button id="practice" class="btn">Practise a stop</button>
+    </div>
+    <p id="record" class="record"></p>
+  </div>
+</section>
+
+<section id="players" class="sheet" hidden aria-labelledby="players-h">
+  <h2 id="players-h">Who’s playing?</h2>
+  <p>One phone, two to four players. Everyone gets the same challenges, and you pass it on after each turn.</p>
+  <div id="names"></div>
+  <button id="addplayer" class="link">Add a player</button>
+  <div class="pair"><button id="partyback" class="btn">Back</button><button id="partygo" class="btn main">Start</button></div>
+</section>
+
+<section id="stops" class="sheet" hidden aria-labelledby="stops-h">
+  <h2 id="stops-h">Practise a stop</h2>
+  <div id="stoplist"></div>
+  <button id="stopsback" class="btn">Back</button>
+</section>
+
+<header id="hud" hidden>
+  <div id="bar"><output id="total" aria-label="Average score out of 10">–</output><div id="track"><div id="reel"></div></div></div>
+  <div id="card"><h2 id="task"></h2><p id="how"></p></div>
+  <div id="extra"><span id="pips"></span><span id="note" hidden></span><span id="gauge" hidden><b></b><i><u></u></i></span></div>
+</header>
+<nav id="tools" hidden>
+  <button id="sound" class="tool" aria-label="Turn sound off"></button>
+  <button id="quit" class="tool" aria-label="Leave the tour"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</nav>
+<div id="gesture" aria-hidden="true" hidden><svg viewBox="0 0 48 56"><path d="M17 30V9.5a4 4 0 0 1 8 0V24l11 2.6c3 .7 5 3.2 4.7 6.3l-1 9.6C39 48.6 34.6 53 29 53h-4.4c-3.500 0-6.800-1.700-8.900-4.500L6.600 36.300c-1.300-1.800-1-4.200.7-5.500 1.600-1.300 3.900-1.100 5.300.4z"/></svg></div>
+<div id="meter" aria-hidden="true" hidden><i></i><b></b></div>
+<div id="tip" role="status" hidden></div>
+
+<section id="pass" class="sheet" hidden><h2 id="passname"></h2><p id="passtext"></p><button id="passgo" class="btn main">I’m ready</button></section>
+
+<section id="result" hidden aria-live="polite">
+  <div class="score"><h2 id="word"></h2><p class="outof"><output id="points">0.0</output><small>/10</small></p></div>
+  <div id="ruler" aria-hidden="true"><div id="scale"></div><span class="needle"></span></div>
+  <p id="detail"></p>
+  <p id="versus" hidden></p>
+  <div class="pair"><button id="again" class="btn">Do-over</button><button id="next" class="btn main">Next stop</button></div>
+</section>
+
+<section id="final" hidden aria-labelledby="rank">
+  <div class="sum"><p id="finalwho"></p><p class="outof"><output id="finaltotal">0.0</output><small>/10</small></p><h2 id="rank"></h2><p id="finalnote"></p></div>
+  <ol id="lines"></ol>
+  <div id="sharebox">
+    <label for="nick">Nickname for your challenge link</label>
+    <div class="pair"><input id="nick" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Nickname"><button id="share" class="btn main">Copy challenge</button></div>
+    <textarea id="sharetext" readonly hidden rows="4" aria-label="Challenge text to copy"></textarea>
+  </div>
+  <div class="pair"><button id="replay" class="btn">Play again</button><button id="tohome" class="btn">Home</button></div>
+</section>
+
+<section id="broken" class="sheet" hidden><h2>The 3D world didn’t start</h2><p id="why"></p><button class="btn main" id="reload">Try again</button></section>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
